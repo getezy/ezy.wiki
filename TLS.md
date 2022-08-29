@@ -215,7 +215,7 @@ static_resources:
 
 Start your gRPC service with **Server-Side** encryption enabled.
 
-Then start envoy proxy with gRPC-Web filters:
+Then start envoy proxy with gRPC-Web filters:  
 Note here that on envoy side we are enabling client certificate verification.
 
 ```yaml
