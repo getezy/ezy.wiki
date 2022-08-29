@@ -48,3 +48,38 @@ openssl x509 -req -in client-req.pem -days 60 -CA ca-cert.pem -CAkey ca-key.pem 
 echo "Client's signed certificate"
 openssl x509 -in client-cert.pem -noout -text
 ```
+
+## gRPC
+
+### Implementing Server-Side encryption
+
+```ts
+  import { Server, ServerCredentials } from '@grpc/grpc-js';
+  import * as fs from 'fs';
+
+  const serverCert = fs.readFileSync(path.resolve(__dirname, '../certs/server-cert.pem'));
+  const serverKey = fs.readFileSync(path.resolve(__dirname, '../certs/server-key.pem'));
+
+  const serverCredentials = ServerCredentials.createSsl(
+    null,
+    [
+      {
+        cert_chain: serverCert,
+        private_key: serverKey,
+      },
+    ],
+    false
+  );
+
+  const server = new Server();
+
+  server.addService(...);
+
+  server.bindAsync('0.0.0.0:4000', serverCredentials, () => {
+    server.start();
+
+    console.log('gRPC server started on 0.0.0.0:4000');
+  });
+```
+
+## gRPC-Web
