@@ -115,3 +115,11 @@ server.bindAsync('0.0.0.0:4000', serverCredentials, () => {
 ```
 
 ## gRPC-Web
+
+Read the grpc.io blog post about [The state of gRPC-web](https://grpc.io/blog/state-of-grpc-web/)
+
+```markdown
+## Compatibility Issues 
+Of course, with two different proxies also come compatibility issues.
+Fortunately, these have recently been ironed out, so you can expect to use either client with either proxy.
+```
