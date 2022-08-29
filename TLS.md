@@ -8,7 +8,8 @@ There are three types for gRPC connections you can use
 2. Server-Side TLS (browser like encryption, where only the server provides TLS certificate to the client)
 3. Mutual TLS (most secure, both the server and the client provides there certificates to each other)
 
-## Creating Self-Signed certificates (optional, you can use CA) 
+## Creating Self-Signed certificates
+_Optional, you can use CA_
 
 ```bash
 rm *.pem
