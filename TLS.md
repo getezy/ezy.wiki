@@ -82,4 +82,36 @@ openssl x509 -in client-cert.pem -noout -text
   });
 ```
 
+### Implementing Mutual encryption
+
+```ts
+  import { Server, ServerCredentials } from '@grpc/grpc-js';
+  import * as fs from 'fs';
+
+  const rootCert = fs.readFileSync(path.resolve(__dirname, '../certs/ca-cert.pem'));
+  const serverCert = fs.readFileSync(path.resolve(__dirname, '../certs/server-cert.pem'));
+  const serverKey = fs.readFileSync(path.resolve(__dirname, '../certs/server-key.pem'));
+
+  const serverCredentials = ServerCredentials.createSsl(
+    rootCert,
+    [
+      {
+        cert_chain: serverCert,
+        private_key: serverKey,
+      },
+    ],
+    true
+  );
+
+  const server = new Server();
+
+  server.addService(...);
+
+  server.bindAsync('0.0.0.0:4000', serverCredentials, () => {
+    server.start();
+
+    console.log('gRPC server started on 0.0.0.0:4000');
+  });
+```
+
 ## gRPC-Web
